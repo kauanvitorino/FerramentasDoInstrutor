@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* Identidade única do site Ferramentas do Instrutor (Cronograma, Provas MSA
+   e Caderno do Instrutor): azul-marinho + dourado sobre papel claro, serif
+   nos títulos, cartões arredondados com sombra suave. Todas as variáveis
+   que os três módulos já usavam existem aqui, com os mesmos nomes. */
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #eef1f7;
+  --surface: #ffffff;
+  --surface-2: #f6f8fc;
+  --text: #1b2a4a;
+  --dim: #5b6a85;
+  --border: #dde4ee;
+  --accent: #1e3a5f;
+  --on-accent: #ffffff;
+  --accent-soft: #e6ebf4;
+  --gold: #8a5f10;
+  --gold-soft: #f6ecd4;
+  --green: #14663f;
+  --green-soft: #ddf0e4;
+  --warn: #b45309;
+  --warn-bg: #fdf3e3;
+  --ok: #166534;
+  --danger: #b42318;
+  --danger-soft: #fbe7e4;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgb(27 42 74 / 0.06), 0 8px 24px -12px rgb(27 42 74 / 0.18);
+  --sidebar-bg: #16263f;
+  --sidebar-text: #eef2f9;
+  --sidebar-dim: #a5b2c9;
+  --sidebar-active: #d9b45c;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1322;
+    --surface: #16203a;
+    --surface-2: #1b2947;
+    --text: #eef2f9;
+    --dim: #a5b2c9;
+    --border: #2a3a5c;
+    --accent: #d9b45c;
+    --on-accent: #1b2a4a;
+    --accent-soft: #22345c;
+    --gold: #e3c078;
+    --gold-soft: #3d3319;
+    --green: #7fd6a8;
+    --green-soft: #173b2a;
+    --warn: #f0b269;
+    --warn-bg: #3a2c17;
+    --ok: #7fc98f;
+    --danger: #ff9d94;
+    --danger-soft: #47211d;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+    --sidebar-bg: #0a101d;
+    --sidebar-text: #eef2f9;
+    --sidebar-dim: #8fa0bd;
+    --sidebar-active: #d9b45c;
+  }
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Linhas de pauta discretas, como folha de caderno pautado (Caderno). */
+.pauta-bg {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    color-mix(in srgb, var(--border) 45%, transparent) 27px,
+    color-mix(in srgb, var(--border) 45%, transparent) 28px
+  );
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+  html, body {
+    overflow-x: hidden;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --text: #1b2a4a;
+    --dim: #44536e;
+    --border: #c9d2e0;
+    --accent: #1b2a4a;
+    --on-accent: #ffffff;
+    --accent-soft: #e6ebf4;
+    --gold: #8a5f10;
+    --gold-soft: #f6ecd4;
+    --green: #14663f;
+    --green-soft: #ddf0e4;
+    --danger: #b42318;
+    --danger-soft: #fbe7e4;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+  .calendar-sheet {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+.pb-safe{padding-bottom:env(safe-area-inset-bottom)}
+.pt-safe{padding-top:env(safe-area-inset-top)}
+
+.font-folder{font-family:Georgia,"Times New Roman",serif}
